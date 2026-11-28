@@ -189,3 +189,10 @@ button{font:inherit}
 @media(max-width:520px){.bus-seat-map{padding:13px 10px 11px;border-radius:22px 22px 14px 14px}.bus-front{grid-template-columns:minmax(0,1fr) auto 18px;gap:5px}.bus-driver{grid-column:1;grid-template-columns:25px auto;gap:4px;padding:6px 5px;font-size:7px}.bus-driver-wheel{width:23px;height:23px;font-size:12px}.bus-front-label{grid-column:2;font-size:6px}.bus-front-door{grid-column:3}.bus-seat-row{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px;gap:5px;min-height:42px}
 .bus-seat-pair{gap:5px}
 .bus-aisle{width:18px}.bus-seat-row .seat-button{min-height:42px;font-size:11px}.bus-driver{grid-template-columns:25px auto;gap:4px;padding:6px 5px;font-size:7px}.bus-driver-wheel{width:23px;height:23px;font-size:12px}.bus-front-label{font-size:6px}.bus-side-door{min-width:18px;min-height:34px;font-size:5px}.bus-front-door{grid-column:3}.bus-side-door-icon{font-size:13px}.bus-door-space{min-width:18px}}
+
+
+/* Keep journey actions visually separated from their explanatory note. */
+.journey-action-panel .journey-controls .operator-actions{margin-bottom:20px}
+.journey-action-panel .journey-controls>.muted{margin-top:18px;line-height:1.6}
+.manifest-actions .button-no-show{border-color:#8b6733;background:#211b12;color:#f0c779}
+.manifest-actions .button-no-show:hover:not(:disabled){background:#302312;border-color:#c18a39}
