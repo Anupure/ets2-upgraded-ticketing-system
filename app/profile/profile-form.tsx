@@ -7,14 +7,16 @@ type AvatarOption = { id: string; name: string; imageUrl: string };
 
 export function ProfileSetupForm({
   initialUsername,
+  initialAvatarId,
   avatars,
 }: {
   initialUsername: string;
+  initialAvatarId: string | null;
   avatars: AvatarOption[];
 }) {
   const router = useRouter();
   const [username, setUsername] = useState(initialUsername);
-  const [avatarId, setAvatarId] = useState(avatars[0]?.id ?? "");
+  const [avatarId, setAvatarId] = useState(initialAvatarId ?? avatars[0]?.id ?? "");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
