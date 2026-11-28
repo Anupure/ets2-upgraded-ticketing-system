@@ -36,7 +36,7 @@ export default async function ProfilePage() {
         <h1>Make it yours.</h1>
         <p className="muted">Welcome, {user.displayName}. Choose the username and avatar other passengers will see.</p>
         {avatars.length ? (
-          <ProfileSetupForm initialUsername={user.username} displayName={user.displayName} avatars={avatars} />
+          <ProfileSetupForm initialUsername={user.username.slice(0, 24).replace(/_+$/, "").toLowerCase()} avatars={avatars} />
         ) : (
           <p className="profile-error" role="alert">Passenger avatars are not available yet. Please try again later.</p>
         )}
