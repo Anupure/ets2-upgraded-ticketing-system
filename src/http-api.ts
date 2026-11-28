@@ -109,6 +109,24 @@ export function createApiHandler({ db, getSession }: ApiDependencies) {
       const path = url.pathname.replace(/\/$/, "") || "/";
       const session = await getSession(request);
 
+      const requiresCompletedProfile =
+        /^\/api\/journeys\/[^/]+\/tickets$/.test(path) ||
+        path.startsWith("/api/tickets/") ||
+        path.startsWith("/api/operator/") ||
+        path === "/api/me/wallet";
+      if (session && requiresCompletedProfile) {
+        const profileState = await db.user.findUnique({
+          where: { id: session.userId },
+          select: { status: true, profileCompletedAt: true },
+        });
+        if (!profileState || profileState.status !== "ACTIVE") {
+          return response(403, { error: { code: "USER_UNAVAILABLE", message: "User is unavailable." } });
+        }
+        if (!profileState.profileCompletedAt) {
+          return response(403, { error: { code: "PROFILE_INCOMPLETE", message: "Complete your passenger profile before continuing." } });
+        }
+      }
+
       if (path === "/api/me/profile" && method === "GET") {
         if (!session) return response(401, { error: { code: "UNAUTHENTICATED", message: "Sign in to view your profile." } });
         const user = await db.user.findUnique({
