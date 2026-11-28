@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Passenger = {
   ticketId: string;
@@ -28,6 +28,19 @@ export function PassengerManifest({ journeyId, stopId, stopStatus, passengers }:
   const router = useRouter();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
+
+  // Refresh the manifest while it is open; pause in background tabs.
+  useEffect(() => {
+    const refreshIfVisible = () => {
+      if (document.visibilityState === "visible") router.refresh();
+    };
+    const interval = window.setInterval(refreshIfVisible, 5_000);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
+  }, [router]);
 
   async function act(ticketId: string, action: "board" | "disembark" | "no-show") {
     setBusyId(ticketId);
