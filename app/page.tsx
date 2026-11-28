@@ -20,8 +20,12 @@ export default async function HomePage() {
     }),
   ]);
   await redirectIfProfileIncomplete(session?.user?.id);
-  const [wallet] = await Promise.all([
+  const [wallet, passengerProfile] = await Promise.all([
     session?.user?.id ? prisma.wallet.findUnique({ where: { userId: session.user.id }, select: { balance: true } }) : Promise.resolve(null),
+    session?.user?.id ? prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { username: true, avatar: { select: { imageUrl: true, name: true } } },
+    }) : Promise.resolve(null),
   ]);
   const isOperator = session?.user?.role === "OPERATOR" || session?.user?.role === "ADMIN";
 
@@ -35,7 +39,7 @@ export default async function HomePage() {
           {session?.user ? (
             <>
               <WalletBadge initialBalance={wallet?.balance.toString() ?? null} /> 
-              <span className="user-chip">{session.user.name || "Passenger"}</span>
+              <span className="user-chip">{passengerProfile?.username || session.user.name || "Passenger"}</span>
               <form action={async () => { "use server"; await signOut({ redirectTo: "/" }); }}>
                 <button className="button button-quiet" type="submit">Sign out</button>
               </form>
@@ -51,7 +55,7 @@ export default async function HomePage() {
           <p className="hero-lede">Ride along with the stream. Book a seat, follow every stop and be part of the convoy.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#active-journey">Explore the journey</a>
-            {session?.user ? <span className="signed-in-note">Signed in as {session.user.name || "Passenger"}</span> : <Link className="button button-secondary" href="/sign-in">Join the ride</Link>}
+            {session?.user ? <span className="signed-in-note">Signed in as {passengerProfile?.username || session.user.name || "Passenger"}</span> : <Link className="button button-secondary" href="/sign-in">Join the ride</Link>}
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
