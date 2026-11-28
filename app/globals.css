@@ -322,7 +322,7 @@ button{font:inherit}
   top:-25px;
   left:50%;
   right:auto;
-  width:calc(100% + 12px);
+  width:calc(50% + 12px);
   height:2px;
   background:var(--accent);
   z-index:1;
