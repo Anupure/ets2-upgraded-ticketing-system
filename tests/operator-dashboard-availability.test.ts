@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateSeatAvailability } from "../src/operator-dashboard-service.js";
+import { calculatePendingStopActions, calculateSeatAvailability } from "../src/operator-dashboard-service.js";
 
 describe("operator dashboard seat availability", () => {
   const stops = [{ sequence: 1 }, { sequence: 2 }, { sequence: 3 }];
@@ -31,5 +31,24 @@ describe("operator dashboard seat availability", () => {
 
     expect(result.reservedSeats).toBe(1);
     expect(result.availableSeats).toBe(41);
+  });
+});
+
+
+describe("operator dashboard pending stop actions", () => {
+  it("counts unresolved boardings and disembarkations at the current stop", () => {
+    expect(calculatePendingStopActions([
+      { status: "CONFIRMED" as never, originSequence: 2, destinationSequence: 4 },
+      { status: "CHECKED_IN" as never, originSequence: 2, destinationSequence: 3 },
+      { status: "BOARDED" as never, originSequence: 1, destinationSequence: 2 },
+      { status: "BOARDED" as never, originSequence: 1, destinationSequence: 4 },
+      { status: "NO_SHOW" as never, originSequence: 2, destinationSequence: 4 },
+    ], 2)).toEqual({ pendingBoardings: 2, pendingDisembarkations: 1 });
+  });
+
+  it("returns no pending stop actions before the journey reaches a stop", () => {
+    expect(calculatePendingStopActions([
+      { status: "CONFIRMED" as never, originSequence: 1, destinationSequence: 3 },
+    ], null)).toEqual({ pendingBoardings: 0, pendingDisembarkations: 0 });
   });
 });
