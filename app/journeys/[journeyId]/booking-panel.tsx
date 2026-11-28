@@ -84,6 +84,14 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
   }
 
   const destinationOptions = stops.filter(stop => !origin || stop.sequence > origin.sequence);
+  const seatRows = Array.from(
+    seats.reduce((rows, seat) => {
+      const row = rows.get(seat.row) ?? [];
+      row.push(seat);
+      rows.set(seat.row, row);
+      return rows;
+    }, new Map<number, Seat[]>()),
+  ).sort(([a], [b]) => a - b);
   return (
     <section className="booking-panel">
       <div className="booking-controls">
@@ -92,10 +100,74 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
       </div>
       <div className="seat-legend"><span><i className="legend-seat available" /> Available</span><span><i className="legend-seat booked" /> Reserved</span><span><i className="legend-seat occupied" /> Onboard</span></div>
       {loadingSeats ? <p className="muted">Updating seat availability…</p> : (
-        <div className="seat-grid">
-          {seats.map(seat => <button key={seat.seatNumber} type="button" disabled={bookingConfirmed || !seat.bookable || seat.state !== "AVAILABLE"} aria-pressed={selectedSeat === seat.seatNumber} title={`Seat ${seat.seatNumber}: ${seat.state.toLowerCase()}`} className={`seat-button seat-${seat.state.toLowerCase()} ${selectedSeat === seat.seatNumber ? "seat-selected" : ""}`} onClick={() => { setSelectedSeat(seat.seatNumber); idempotencyKey.current = null; setMessage(""); }}>
-            {seat.seatNumber}
-          </button>)}
+        <div className="bus-seat-map" aria-label="Bus seating layout">
+          <div className="bus-front">
+            <div className="bus-driver">
+              <span className="bus-driver-wheel" aria-hidden="true">◉</span>
+              <span>DRIVER</span>
+              <small>LEFT-HAND DRIVE</small>
+            </div>
+            <div className="bus-front-label">FRONT OF BUS</div>
+            <div className="bus-side-door bus-front-door" aria-label="Front passenger door">
+              <span className="bus-side-door-icon" aria-hidden="true">⇵</span>
+              <span>FRONT</span>
+            </div>
+          </div>
+          <div className="bus-seat-rows">
+            {seatRows.map(([rowNumber, rowSeats], rowIndex) => {
+              const rightRowSeats = rowIndex < 5
+                ? rowSeats
+                : rowIndex === 5
+                  ? []
+                  : (seatRows[rowIndex - 1]?.[1] ?? []);
+              return (
+              <div className="bus-row-group" key={rowNumber}>
+              <div className="bus-seat-row" aria-label={`Row ${rowNumber}`}>
+                <div className="bus-seat-pair bus-seat-pair-left">
+                  {rowSeats.filter(seat => seat.column <= 2).sort((a, b) => a.column - b.column).map(seat => (
+                    <button
+                      key={seat.seatNumber}
+                      type="button"
+                      disabled={bookingConfirmed || !seat.bookable || seat.state !== "AVAILABLE"}
+                      aria-label={`Seat ${seat.seatNumber}, ${seat.state.toLowerCase()}`}
+                      aria-pressed={selectedSeat === seat.seatNumber}
+                      title={`Seat ${seat.seatNumber}: ${seat.state.toLowerCase()}`}
+                      className={`seat-button seat-${seat.state.toLowerCase()} ${selectedSeat === seat.seatNumber ? "seat-selected" : ""}`}
+                      onClick={() => { setSelectedSeat(seat.seatNumber); idempotencyKey.current = null; setMessage(""); }}
+                    >
+                      <span>{seat.seatNumber}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="bus-aisle" aria-hidden="true" />
+                <div className="bus-seat-pair bus-seat-pair-right">
+                  {rightRowSeats.filter(seat => seat.column > 2).sort((a, b) => a.column - b.column).map(seat => (
+                    <button
+                      key={seat.seatNumber}
+                      type="button"
+                      disabled={bookingConfirmed || !seat.bookable || seat.state !== "AVAILABLE"}
+                      aria-label={`Seat ${seat.seatNumber}, ${seat.state.toLowerCase()}`}
+                      aria-pressed={selectedSeat === seat.seatNumber}
+                      title={`Seat ${seat.seatNumber}: ${seat.state.toLowerCase()}`}
+                      className={`seat-button seat-${seat.state.toLowerCase()} ${selectedSeat === seat.seatNumber ? "seat-selected" : ""}`}
+                      onClick={() => { setSelectedSeat(seat.seatNumber); idempotencyKey.current = null; setMessage(""); }}
+                    >
+                      <span>{seat.seatNumber}</span>
+                    </button>
+                  ))}
+                </div>
+                {rowIndex === 5 ? (
+                  <div className="bus-side-door bus-middle-door" aria-label="Middle passenger door">
+                    <span className="bus-side-door-icon" aria-hidden="true">⇵</span>
+                    <span>MID</span>
+                  </div>
+                ) : <div className="bus-door-space" aria-hidden="true" />}
+              </div>
+              </div>
+              );
+            })}
+          </div>
+          <div className="bus-rear-label">REAR OF BUS</div>
         </div>
       )}
       <div className="booking-submit">
