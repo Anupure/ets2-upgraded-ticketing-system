@@ -3,7 +3,8 @@ export type BookingErrorCode =
   | "INVALID_SEGMENT" | "SEAT_UNAVAILABLE" | "INSUFFICIENT_TOKENS"
   | "ACTIVE_TICKET_EXISTS" | "TICKET_NOT_FOUND" | "CHECK_IN_CLOSED"
   | "ALREADY_CHECKED_IN" | "IDEMPOTENCY_CONFLICT"
-  | "BOARDING_NOT_ALLOWED" | "OPERATOR_REQUIRED";
+  | "BOARDING_NOT_ALLOWED" | "OPERATOR_REQUIRED"
+  | "INVALID_USERNAME" | "USERNAME_TAKEN" | "AVATAR_UNAVAILABLE";
 
 export class BookingError extends Error {
   constructor(public readonly code: BookingErrorCode, message: string) {
