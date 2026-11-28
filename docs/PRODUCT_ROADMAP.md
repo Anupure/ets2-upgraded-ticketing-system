@@ -11,7 +11,10 @@ The product requirements are in [PRODUCT_REQUIREMENTS.md](./PRODUCT_REQUIREMENTS
 
 ## Current known state
 
-- PR #14 (home navigation and operator onboarding foundation) was merged into `master` on 2026-11-28. The project owner locally validated typecheck, unit/integration tests, production build, and Playwright checks; GitHub Actions validation also succeeded for the final PR head.
+- PR #14 (home navigation foundation) merged into `master`.
+- PR #20 (mandatory passenger resolution before stop departure) merged into `master`; GitHub Actions passed schema validation, migrations, typecheck, unit/integration tests, build, and Playwright smoke tests.
+- PR #21 (approved 42-seat left-hand-drive coach layout) merged into `master`; the project owner visually confirmed the final alignment and GitHub Actions passed all validation stages.
+- Phase 0 route pickup/drop labels are present in the passenger ticket and operator manifest views.
 
 Previously validated by the project owner:
 - Test suite: 31 tests passed across 10 files using `npm test -- --maxWorkers=1`.
@@ -25,11 +28,13 @@ Previously validated by the project owner:
 
 ## Phase 0 — Stabilize current work
 
-- Review and complete PR #11: passenger pickup/drop labels and route timeline.
-- Review and complete PR #12: left-hand-drive, coach-shaped 2+2 seat selection map.
-- Validate the left-hand-drive seat map visually against persisted row/column data, including the final partial row, and preserve segment-aware availability and booking safeguards.
-- Reconfirm tests, typecheck, build, and browser smoke tests after integration.
-- Do not merge pull requests without explicit project-owner authorization.
+**Status: Complete for the current agreed scope.**
+
+- Passenger pickup/drop labels are present in passenger tickets and operator manifests.
+- The left-hand-drive 42-seat coach map is merged and visually approved, including the right-side door gaps and rear alignment.
+- Segment-aware availability and booking safeguards remain in place.
+- Mandatory stop passenger resolution is enforced server-side and covered by CI.
+- Full passenger booking browser E2E and full journey lifecycle browser E2E remain outstanding cross-cutting quality work.
 
 ## Phase 1 — Home page, navigation, and operational foundation (next priority)
 
@@ -40,7 +45,7 @@ Previously validated by the project owner:
 3. Make driver onboarding discoverable from the home page.
 4. Separate onboarding completion from operator authorization.
 5. Clarify journey management entry points and operator access state.
-6. Build the central operational dashboard around active journey status, capacity, manifest, boarding/deboarding, route progress, and alerts.
+6. Build the central operational dashboard around active journey status, capacity, manifest, boarding/deboarding, route progress, and alerts. The first Control Room increment shows current/next stop, route progress, live capacity, and unresolved passenger actions with a direct manifest link.
 7. Require every passenger action due at a stop to be resolved before the operator can depart: passengers due to board must be confirmed boarded if checked in, or explicitly marked no-show if they did not check in; passengers due to alight must be confirmed disembarked.
 8. Enforce the departure gate in the transactional server-side stop lifecycle service, not only in the UI. Show the operator a clear list/count of unresolved passengers and the action needed; do not silently auto-resolve them.
 9. Keep secondary controls in focused pages/panels rather than overcrowding the dashboard.
