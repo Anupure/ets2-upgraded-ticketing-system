@@ -7,11 +7,9 @@ type AvatarOption = { id: string; name: string; imageUrl: string };
 
 export function ProfileSetupForm({
   initialUsername,
-  displayName,
   avatars,
 }: {
   initialUsername: string;
-  displayName: string;
   avatars: AvatarOption[];
 }) {
   const router = useRouter();
