@@ -108,10 +108,18 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
               <small>LEFT-HAND DRIVE</small>
             </div>
             <div className="bus-front-label">FRONT OF BUS</div>
+            <div className="bus-side-door bus-front-door" aria-label="Front passenger door">
+              <span className="bus-side-door-icon" aria-hidden="true">⇵</span>
+              <span>FRONT</span>
+            </div>
           </div>
           <div className="bus-seat-rows">
             {seatRows.map(([rowNumber, rowSeats], rowIndex) => {
-              const rightRowSeats = rowIndex > 0 ? (seatRows[rowIndex - 1]?.[1] ?? []) : [];
+              const rightRowSeats = rowIndex < 5
+                ? rowSeats
+                : rowIndex === 5
+                  ? []
+                  : (seatRows[rowIndex - 1]?.[1] ?? []);
               return (
               <div className="bus-row-group" key={rowNumber}>
               <div className="bus-seat-row" aria-label={`Row ${rowNumber}`}>
@@ -148,10 +156,10 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
                     </button>
                   ))}
                 </div>
-                {rowIndex === 0 || rowIndex === 5 ? (
-                  <div className="bus-side-door" aria-label={rowIndex === 0 ? "Front passenger door" : "Middle passenger door"}>
+                {rowIndex === 5 ? (
+                  <div className="bus-side-door bus-middle-door" aria-label="Middle passenger door">
                     <span className="bus-side-door-icon" aria-hidden="true">⇵</span>
-                    <span>{rowIndex === 0 ? "FRONT" : "MID"}</span>
+                    <span>MID</span>
                   </div>
                 ) : <div className="bus-door-space" aria-hidden="true" />}
               </div>
