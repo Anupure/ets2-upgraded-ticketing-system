@@ -110,7 +110,9 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
             <div className="bus-front-label">FRONT OF BUS</div>
           </div>
           <div className="bus-seat-rows">
-            {seatRows.map(([rowNumber, rowSeats], rowIndex) => (
+            {seatRows.map(([rowNumber, rowSeats], rowIndex) => {
+              const rightRowSeats = rowIndex > 0 ? seatRows[rowIndex - 1][1] : [];
+              return (
               <div className="bus-row-group" key={rowNumber}>
               <div className="bus-seat-row" aria-label={`Row ${rowNumber}`}>
                 <div className="bus-seat-pair bus-seat-pair-left">
@@ -131,7 +133,7 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
                 </div>
                 <div className="bus-aisle" aria-hidden="true" />
                 <div className="bus-seat-pair bus-seat-pair-right">
-                  {rowSeats.filter(seat => seat.column > 2).sort((a, b) => a.column - b.column).map(seat => (
+                  {rightRowSeats.filter(seat => seat.column > 2).sort((a, b) => a.column - b.column).map(seat => (
                     <button
                       key={seat.seatNumber}
                       type="button"
@@ -154,7 +156,8 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
                 ) : <div className="bus-door-space" aria-hidden="true" />}
               </div>
               </div>
-            ))}
+              );
+            })}
           </div>
           <div className="bus-rear-label">REAR OF BUS</div>
         </div>
