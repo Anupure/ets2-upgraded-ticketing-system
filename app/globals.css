@@ -247,3 +247,57 @@ button{font:inherit}
   .journey-aside{overflow-wrap:anywhere}
   .journey-aside .button{width:100%;max-width:100%}
 }
+
+
+/* Operator review: give action guidance a clear visual separation. */
+.journey-action-panel .journey-controls>.muted{margin-top:36px;line-height:1.75}
+
+/* Journey stop timeline: keep horizontal scrolling, but give every stop its own
+   bounded card so long names wrap instead of colliding with the next stop. */
+.stop-list{align-items:stretch;overflow-x:auto;overflow-y:hidden;gap:10px;padding:8px 0 14px}
+.stop-item{
+  display:grid;
+  flex:0 0 clamp(155px,24vw,210px);
+  grid-template-columns:10px minmax(0,1fr);
+  grid-template-rows:12px minmax(42px,auto) auto;
+  align-content:start;
+  align-items:start;
+  column-gap:8px;
+  row-gap:8px;
+  min-width:0;
+  min-height:104px;
+  padding:12px;
+  border:1px solid #2b3b50;
+  border-radius:10px;
+  background:#101925;
+  position:relative;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+.stop-item>.stop-dot{grid-column:1;grid-row:1;align-self:center;z-index:1}
+.stop-item>span:nth-child(2){
+  grid-column:1 / -1;
+  grid-row:2;
+  min-width:0;
+  padding:0;
+  background:transparent;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  white-space:normal;
+}
+.stop-item>small{
+  display:block;
+  grid-column:1 / -1;
+  grid-row:3;
+  color:var(--muted);
+  font:9px 'DM Mono',monospace;
+  text-transform:uppercase;
+  line-height:1.4;
+}
+.stop-item>.stop-line{
+  top:17px;
+  left:22px;
+  right:-11px;
+  z-index:0;
+}
