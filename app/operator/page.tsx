@@ -2,12 +2,14 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { auth } from "@/src/auth";
 import { prisma } from "@/src/prisma";
+import { redirectIfProfileIncomplete } from "@/src/profile-gate";
 
 export const dynamic = "force-dynamic";
 
 export default async function OperatorPage() {
   const session = await auth();
   if (!session?.user?.id) redirect("/sign-in");
+  await redirectIfProfileIncomplete(session.user.id);
   if (session.user.role !== "OPERATOR" && session.user.role !== "ADMIN") redirect("/");
 
   const journeys = await prisma.journey.findMany({
