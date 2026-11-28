@@ -51,6 +51,7 @@ export default async function OperatorStopManifestPage({
             origin: passenger.origin.name,
             destination: passenger.destination.name,
             stopAction: passenger.stopAction,
+            checkedInAt: passenger.checkedInAt?.toISOString() ?? null,
           }))}
         />
       </section>
