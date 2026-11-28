@@ -2,6 +2,7 @@ import Link from "next/link";
 import { auth, signOut } from "@/src/auth";
 import { prisma } from "@/src/prisma";
 import { WalletBadge } from "@/app/wallet-badge";
+import { redirectIfProfileIncomplete } from "@/src/profile-gate";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,7 @@ export default async function HomePage() {
       },
     }),
   ]);
+  await redirectIfProfileIncomplete(session?.user?.id);
   const [wallet] = await Promise.all([
     session?.user?.id ? prisma.wallet.findUnique({ where: { userId: session.user.id }, select: { balance: true } }) : Promise.resolve(null),
   ]);
