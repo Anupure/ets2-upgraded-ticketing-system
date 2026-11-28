@@ -356,3 +356,27 @@ button{font:inherit}
 
 .manifest-actions .button-no-show{border-color:#8b6733;background:#211b12;color:#f0c779}
 .manifest-actions .button-no-show:hover:not(:disabled){background:#302312;border-color:#c18a39}
+
+.profile-shell{align-items:center}
+.profile-card{width:min(100%,760px);margin:36px auto 20px;padding:36px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.profile-card h1{font-size:clamp(34px,6vw,48px);letter-spacing:-2px;margin:10px 0}
+.profile-card>.muted{margin:0 0 28px}
+.profile-form{display:grid;gap:26px}
+.profile-field{display:grid;gap:9px}
+.profile-field label,.avatar-field legend{font-size:13px;font-weight:800;color:var(--text)}
+.profile-field input{width:100%;min-height:48px;padding:0 14px;border:1px solid #40516a;border-radius:9px;background:#0e1723;color:var(--text);font:600 15px 'DM Mono',monospace;outline:none}
+.profile-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #b7f34a20}
+.profile-field>p,.profile-hint,.profile-footnote,.profile-footer-note{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+.avatar-field{margin:0;padding:0;border:0;min-width:0}
+.avatar-field legend{padding:0}
+.profile-hint{margin:7px 0 14px}
+.avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.avatar-option{min-width:0;padding:10px;border:1px solid #34445a;border-radius:12px;background:#0e1723;color:var(--muted);display:grid;justify-items:center;gap:8px;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.avatar-option:hover{transform:translateY(-2px);border-color:#71864d}
+.avatar-option img{display:block;width:100%;max-width:112px;aspect-ratio:1;object-fit:contain}
+.avatar-option span{font-size:10px;font-weight:700;text-align:center}
+.avatar-option.avatar-selected{border-color:var(--accent);background:#1b2a16;color:#efffd9;box-shadow:0 0 0 2px #b7f34a25}
+.profile-error{margin:0;padding:12px 14px;border:1px solid #8c4545;border-radius:8px;background:#321c22;color:#ffc4c4;font-size:12px;line-height:1.6}
+.profile-footnote,.profile-footer-note{text-align:center}
+.profile-footer-note{max-width:460px;margin:0 auto 28px}
+@media(max-width:640px){.profile-card{padding:25px 18px;margin:24px auto 16px}.avatar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.avatar-option{padding:8px}.avatar-option span{font-size:9px}}
