@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Desert Fox avatar">
+
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4bd74"/><stop offset="1" stop-color="#a94e36"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#e88b28"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#b8edff"/><stop offset="1" stop-color="#3979a8"/></linearGradient>
+ <clipPath id="clip"><circle cx="128" cy="128" r="119"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="124" fill="#101c2c"/>
+<g clip-path="url(#clip)"><rect width="256" height="256" fill="url(#bg)"/><path d="M0 165q48-55 98 0t158 0v100H0Z" fill="#bd7049"/><path d="M0 198q66-42 128 0t128 0v67H0Z" fill="#8c463f"/><circle cx="190" cy="58" r="24" fill="#fff0b3"/><g transform="translate(128 143)" stroke="#54342f" stroke-width="6" stroke-linejoin="round"><path d="M-58-24-42-75-5-47 30-73 57-24 42 28 0 53-43 27Z" fill="#df8a48"/><path d="M-32-18-17-2 0-8 17-2 32-18 23 17 0 34-24 17Z" fill="#fff0d2"/><path d="M-17-16h10m14 0h10" stroke="#302b38" stroke-width="8" stroke-linecap="round"/><path d="M-5 8q5 8 10 0" fill="none"/></g></g>
+<circle cx="128" cy="128" r="119" fill="none" stroke="#fff2d1" stroke-opacity=".8" stroke-width="5"/>
+</svg>
