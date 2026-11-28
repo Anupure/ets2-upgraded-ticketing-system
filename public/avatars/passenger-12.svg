@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Pixel Pilot avatar">
+
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#58a8d0"/><stop offset="1" stop-color="#28376e"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#e88b28"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#b8edff"/><stop offset="1" stop-color="#3979a8"/></linearGradient>
+ <clipPath id="clip"><circle cx="128" cy="128" r="119"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="124" fill="#101c2c"/>
+<g clip-path="url(#clip)"><rect width="256" height="256" fill="url(#bg)"/><g transform="translate(128 128)" fill="#f4c66d" stroke="#24304f" stroke-width="5"><rect x="-55" y="-55" width="110" height="110" rx="18"/><path d="M-32-17h18v18h-18zm46 0h18v18H14z" fill="#24304f" stroke="none"/><path d="M-18 23q18 18 36 0" fill="none" stroke="#24304f" stroke-width="7"/><path d="M-76-76h22v22h-22zm130 0h22v22H54zm-130 130h22v22h-22zm130 0h22v22H54z" fill="#f4c66d"/></g><path d="M30 215h196" stroke="#d4f0fa" stroke-width="7" stroke-dasharray="12 10"/></g>
+<circle cx="128" cy="128" r="119" fill="none" stroke="#fff2d1" stroke-opacity=".8" stroke-width="5"/>
+</svg>
