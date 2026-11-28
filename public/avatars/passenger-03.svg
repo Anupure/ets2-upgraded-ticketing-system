@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Night Driver avatar">
+
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#27285d"/><stop offset="1" stop-color="#111b37"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe59a"/><stop offset="1" stop-color="#e88b28"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#b8edff"/><stop offset="1" stop-color="#3979a8"/></linearGradient>
+ <clipPath id="clip"><circle cx="128" cy="128" r="119"/></clipPath>
+</defs>
+<circle cx="128" cy="128" r="124" fill="#101c2c"/>
+<g clip-path="url(#clip)"><rect width="256" height="256" fill="url(#bg)"/><circle cx="190" cy="48" r="28" fill="#f9dc9a"/><path d="M0 170 128 91l128 79v95H0Z" fill="#243b60"/><path d="M0 207q128-46 256 0" fill="none" stroke="#e3a64b" stroke-width="8"/><g transform="translate(128 152)"><circle r="54" fill="#192438" stroke="#f4a64b" stroke-width="8"/><circle r="17" fill="#e7a34b"/><path d="M0-17v-32M-15 9l-31 24M15 9l31 24" stroke="#e7a34b" stroke-width="9" stroke-linecap="round"/></g></g>
+<circle cx="128" cy="128" r="119" fill="none" stroke="#fff2d1" stroke-opacity=".8" stroke-width="5"/>
+</svg>
