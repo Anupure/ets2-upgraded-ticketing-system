@@ -102,33 +102,16 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
       {loadingSeats ? <p className="muted">Updating seat availability…</p> : (
         <div className="bus-seat-map" aria-label="Bus seating layout">
           <div className="bus-front">
-            <div className="bus-cockpit">
-              <div className="bus-driver">
-                <span className="bus-driver-wheel" aria-hidden="true">◉</span>
-                <span>DRIVER</span>
-                <small>LEFT-HAND DRIVE</small>
-              </div>
-              <div className="bus-operator-seat" aria-label="Operator seat, not available for passenger booking">
-                <span className="bus-operator-icon" aria-hidden="true">●</span>
-                <span>OPERATOR</span>
-                <small>STAFF ONLY</small>
-              </div>
+            <div className="bus-driver">
+              <span className="bus-driver-wheel" aria-hidden="true">◉</span>
+              <span>DRIVER</span>
+              <small>LEFT-HAND DRIVE</small>
             </div>
             <div className="bus-front-label">FRONT OF BUS</div>
           </div>
           <div className="bus-seat-rows">
             {seatRows.map(([rowNumber, rowSeats], rowIndex) => (
               <div className="bus-row-group" key={rowNumber}>
-              {rowIndex === 0 || rowIndex === 5 ? (
-                <div className={`bus-door-row ${rowIndex === 0 ? "bus-front-door" : "bus-middle-door"}`} aria-label={rowIndex === 0 ? "Front passenger door" : "Middle passenger door"}>
-                  <div className="bus-door-side" aria-hidden="true" />
-                  <div className="bus-door-aisle">
-                    <span className="bus-door-icon" aria-hidden="true">⇵</span>
-                    <span>{rowIndex === 0 ? "FRONT DOOR" : "MIDDLE DOOR"}</span>
-                  </div>
-                  <div className="bus-door-side" aria-hidden="true" />
-                </div>
-              ) : null}
               <div className="bus-seat-row" aria-label={`Row ${rowNumber}`}>
                 <div className="bus-seat-pair bus-seat-pair-left">
                   {rowSeats.filter(seat => seat.column <= 2).sort((a, b) => a.column - b.column).map(seat => (
@@ -163,6 +146,12 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
                     </button>
                   ))}
                 </div>
+                {rowIndex === 0 || rowIndex === 5 ? (
+                  <div className="bus-side-door" aria-label={rowIndex === 0 ? "Front passenger door" : "Middle passenger door"}>
+                    <span className="bus-side-door-icon" aria-hidden="true">⇵</span>
+                    <span>{rowIndex === 0 ? "FRONT" : "MID"}</span>
+                  </div>
+                ) : <div className="bus-door-space" aria-hidden="true" />}
               </div>
               </div>
             ))}
