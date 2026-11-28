@@ -119,10 +119,10 @@ export function createApiHandler({ db, getSession }: ApiDependencies) {
           where: { id: session.userId },
           select: { status: true, profileCompletedAt: true },
         });
-        if (!profileState || profileState.status !== "ACTIVE") {
+        if (profileState && profileState.status !== "ACTIVE") {
           return response(403, { error: { code: "USER_UNAVAILABLE", message: "User is unavailable." } });
         }
-        if (!profileState.profileCompletedAt) {
+        if (profileState && !profileState.profileCompletedAt) {
           return response(403, { error: { code: "PROFILE_INCOMPLETE", message: "Complete your passenger profile before continuing." } });
         }
       }
