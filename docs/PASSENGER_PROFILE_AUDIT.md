@@ -32,7 +32,7 @@
 - New accounts receive a generated username in `src/auth.ts` based on the Google email local-part plus a random suffix.
 - The database unique constraint is case-sensitive under the current PostgreSQL default collation. A simple unique constraint therefore does not enforce case-insensitive username uniqueness.
 - The Google display name is copied into `displayName`; that value is not proof that the user has completed their platform profile.
-- Avatar catalogue seeding exists, but the corresponding SVG assets must be verified in the repository before the avatar picker is exposed.
+- Avatar catalogue seeding exists, but the referenced `public/avatars/passenger-01.svg` through `passenger-12.svg` assets are not present in the repository tree. The avatar picker must not be exposed until the missing assets are added or the seed URLs are corrected.
 - The existing `UserRole` enum mixes passenger/operator/admin roles. Do not redesign platform-vs-tenant role scope as part of this profile increment; that is a separate authorization design task.
 
 ## Recommended implementation contract
