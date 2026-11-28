@@ -2,7 +2,7 @@
 
 > Audited against `master` at `56e7e328f10b427cc29394cce6cada0829a8e09a`.
 > Branch: `feat/passenger-profile-completion`
-> Status: Audit complete; avatar artwork added on the implementation branch.
+> Status: Avatar artwork is committed on the implementation branch; profile flow implementation remains outstanding.
 
 ## Findings
 
@@ -12,7 +12,7 @@
 - `User.username` is unique at the database level.
 - `User.displayName`, `User.avatarId`, and the `Avatar` relation already exist.
 - `Avatar` supports an active curated catalogue and ordering.
-- `roguerpm-db/prisma/seed.ts` seeds 12 avatar records with stable public SVG paths.
+- `roguerpm-db/prisma/seed.ts` seeds 12 avatar records with stable public WebP paths.
 - Auth.js provisions a user and wallet on first successful Google sign-in.
 - Existing ticket, passenger journey, wallet and other records reference the immutable user UUID.
 
@@ -32,7 +32,7 @@
 - New accounts receive a generated username in `src/auth.ts` based on the Google email local-part plus a random suffix.
 - The database unique constraint is case-sensitive under the current PostgreSQL default collation. A simple unique constraint therefore does not enforce case-insensitive username uniqueness.
 - The Google display name is copied into `displayName`; that value is not proof that the user has completed their platform profile.
-- Avatar catalogue seeding exists, but the referenced `public/avatars/passenger-01.svg` through `passenger-12.svg` assets are not present in the repository tree. The avatar picker must not be exposed until the missing assets are added or the seed URLs are corrected.
+- All 12 transparent WebP avatar assets now exist under `public/avatars/`, and the seed points to the matching `.webp` paths.
 - The existing `UserRole` enum mixes passenger/operator/admin roles. Do not redesign platform-vs-tenant role scope as part of this profile increment; that is a separate authorization design task.
 
 ## Recommended implementation contract
