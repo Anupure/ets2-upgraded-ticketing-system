@@ -4,6 +4,7 @@ import { auth } from "@/src/auth";
 import { getPassengerManifest } from "@/src/operator-dashboard-service";
 import { prisma } from "@/src/prisma";
 import { PassengerManifest } from "./passenger-manifest";
+import { redirectIfProfileIncomplete } from "@/src/profile-gate";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ export default async function OperatorStopManifestPage({
 }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/sign-in");
+  await redirectIfProfileIncomplete(session.user.id);
   if (session.user.role !== "OPERATOR" && session.user.role !== "ADMIN") redirect("/");
 
   const { journeyId, stopId } = await params;

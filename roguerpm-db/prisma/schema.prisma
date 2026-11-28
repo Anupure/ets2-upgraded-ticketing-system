@@ -142,6 +142,7 @@ model User {
   avatarId    String?    @map("avatar_id") @db.Uuid
   role        UserRole   @default(PASSENGER)
   status      UserStatus @default(ACTIVE)
+  profileCompletedAt DateTime? @map("profile_completed_at") @db.Timestamptz(3)
   createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt   DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
 

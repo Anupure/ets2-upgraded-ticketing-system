@@ -10,6 +10,7 @@ import {
   openBoardingAtStop,
 } from "./journey-stop-service.js";
 import { BookingError } from "./errors.js";
+import { completePassengerProfile } from "./profile-service.js";
 
 export interface ApiSession {
   /** Must come from a verified, server-side authentication session. */
@@ -68,6 +69,9 @@ function mapError(error: unknown): ApiResponse {
   if (error instanceof BookingError) {
     const statusByCode: Record<string, number> = {
       USER_UNAVAILABLE: 403,
+      INVALID_USERNAME: 400,
+      USERNAME_TAKEN: 409,
+      AVATAR_UNAVAILABLE: 400,
       WALLET_NOT_FOUND: 409,
       JOURNEY_NOT_OPEN: 409,
       INVALID_SEGMENT: 400,
@@ -104,6 +108,69 @@ export function createApiHandler({ db, getSession }: ApiDependencies) {
       const method = request.method.toUpperCase();
       const path = url.pathname.replace(/\/$/, "") || "/";
       const session = await getSession(request);
+
+      const requiresCompletedProfile =
+        /^\/api\/journeys\/[^/]+\/tickets$/.test(path) ||
+        path.startsWith("/api/tickets/") ||
+        path.startsWith("/api/operator/") ||
+        path === "/api/me/wallet";
+      if (session && requiresCompletedProfile) {
+        const profileState = await db.user.findUnique({
+          where: { id: session.userId },
+          select: { status: true, profileCompletedAt: true },
+        });
+        if (profileState && profileState.status !== "ACTIVE") {
+          return response(403, { error: { code: "USER_UNAVAILABLE", message: "User is unavailable." } });
+        }
+        if (profileState && !profileState.profileCompletedAt) {
+          return response(403, { error: { code: "PROFILE_INCOMPLETE", message: "Complete your passenger profile before continuing." } });
+        }
+      }
+
+      if (path === "/api/me/profile" && method === "GET") {
+        if (!session) return response(401, { error: { code: "UNAUTHENTICATED", message: "Sign in to view your profile." } });
+        const user = await db.user.findUnique({
+          where: { id: session.userId },
+          select: {
+            status: true,
+            username: true,
+            displayName: true,
+            avatarId: true,
+            profileCompletedAt: true,
+          },
+        });
+        if (!user || user.status !== "ACTIVE") {
+          return response(403, { error: { code: "USER_UNAVAILABLE", message: "User is unavailable." } });
+        }
+        const avatars = await db.avatar.findMany({
+          where: { isActive: true },
+          orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+          select: { id: true, name: true, imageUrl: true },
+        });
+        return response(200, {
+          profile: {
+            username: user.username,
+            displayName: user.displayName,
+            avatarId: user.avatarId,
+            profileCompletedAt: user.profileCompletedAt,
+          },
+          avatars,
+        });
+      }
+
+      if (path === "/api/me/profile" && method === "PATCH") {
+        if (!session) return response(401, { error: { code: "UNAUTHENTICATED", message: "Sign in to complete your profile." } });
+        const body = objectBody(request.body);
+        if (!body || !hasOnlyKeys(body, ["username", "avatarId"]) ||
+            typeof body.username !== "string" || typeof body.avatarId !== "string") {
+          return response(400, { error: { code: "INVALID_BODY", message: "Provide username and avatarId only." } });
+        }
+        const profile = await completePassengerProfile(db, session.userId, {
+          username: body.username,
+          avatarId: body.avatarId,
+        });
+        return response(200, { profile });
+      }
 
       if (method === "GET" && path === "/api/journeys/active") {
         const journey = await db.journey.findFirst({

@@ -5,12 +5,14 @@ import { getOperatorDashboard } from "@/src/operator-dashboard-service";
 import { prisma } from "@/src/prisma";
 import { JourneyControls } from "./journey-controls";
 import { OperatorDashboardAutoRefresh } from "./operator-dashboard-auto-refresh";
+import { redirectIfProfileIncomplete } from "@/src/profile-gate";
 
 export const dynamic = "force-dynamic";
 
 export default async function OperatorJourneyPage({ params }: { params: Promise<{ journeyId: string }> }) {
   const session = await auth();
   if (!session?.user?.id) redirect("/sign-in");
+  await redirectIfProfileIncomplete(session.user.id);
   if (session.user.role !== "OPERATOR" && session.user.role !== "ADMIN") redirect("/");
 
   const { journeyId } = await params;

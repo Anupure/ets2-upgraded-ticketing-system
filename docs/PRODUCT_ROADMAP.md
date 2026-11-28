@@ -14,6 +14,7 @@ The product requirements are in [PRODUCT_REQUIREMENTS.md](./PRODUCT_REQUIREMENTS
 - PR #14 (home navigation foundation) merged into `master`.
 - PR #20 (mandatory passenger resolution before stop departure) merged into `master`; GitHub Actions passed schema validation, migrations, typecheck, unit/integration tests, build, and Playwright smoke tests.
 - PR #21 (approved 42-seat left-hand-drive coach layout) merged into `master`; the project owner visually confirmed the final alignment and GitHub Actions passed all validation stages.
+- PR #22 (Operator Control Room) and PR #23 (manifest no-show visibility) merged into `master`; the project owner confirmed the four follow-up UI/operational issues were fixed.
 - Phase 0 route pickup/drop labels are present in the passenger ticket and operator manifest views.
 
 Previously validated by the project owner:
@@ -36,9 +37,9 @@ Previously validated by the project owner:
 - Mandatory stop passenger resolution is enforced server-side and covered by CI.
 - Full passenger booking browser E2E and full journey lifecycle browser E2E remain outstanding cross-cutting quality work.
 
-## Phase 1 — Home page, navigation, and operational foundation (next priority)
+## Phase 1 — Home page, navigation, and operational foundation
 
-**Status:** Navigation/onboarding foundation is delivered by merged PR #14. The central Operator Control Room remains the next major Phase 1 deliverable.
+**Status: Delivered for the currently agreed single-tenant operational scope.** Home navigation (PR #14), Operator Control Room (PR #22), manifest no-show visibility (PR #23), and the server-side passenger-resolution gate are merged. Keep the remaining full passenger booking and full journey lifecycle browser E2E work tracked as cross-cutting quality work below.
 
 1. Make the home page a clear navigation hub for passenger and driver/operator workflows.
 2. Add direct links to all relevant pages and role-appropriate entry points.
@@ -160,7 +161,8 @@ Pricing, provider, tax handling, plan tiers, grace periods, retention, disputes,
 
 ## Decision log
 
-- 2026-11-28: Home page/navigation and central operational dashboard are the immediate next product priority, before passenger profiling.
+- 2026-11-28: Home page/navigation and central operational dashboard were the immediate next product priority, before passenger profiling. PR #22 and PR #23 subsequently delivered the Operator Control Room and manifest no-show visibility.
+- 2026-11-29: With the Phase 1 operational foundation delivered, begin Phase 2 passenger identity/profile work. Full passenger booking and journey lifecycle browser E2E remain outstanding cross-cutting quality work and must not be considered complete.
 - 2026-11-28: Platform Owner exclusively creates/approves tenants and appoints initial Tenant Owners in the initial SaaS model.
 - 2026-11-28: Future tenant application may allow a requested name and fixed-domain subdomain slug, subject to availability validation.
 - 2026-11-28: Initial tenant activation/payment verification is manual; automated billing/provisioning is a later phase.
