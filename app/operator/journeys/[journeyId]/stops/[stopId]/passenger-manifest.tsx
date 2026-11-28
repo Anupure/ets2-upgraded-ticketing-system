@@ -29,10 +29,14 @@ export function PassengerManifest({ journeyId, stopId, stopStatus, passengers }:
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  // Refresh the manifest while it is open; pause in background tabs.
+  // Reload the server-rendered manifest while it is open. A full navigation
+  // guarantees fresh Prisma-backed data even if the App Router cache is stale.
+  // Never interrupt an in-flight passenger action or reload a background tab.
   useEffect(() => {
     const refreshIfVisible = () => {
-      if (document.visibilityState === "visible") router.refresh();
+      if (document.visibilityState === "visible" && busyId === null) {
+        window.location.reload();
+      }
     };
     const interval = window.setInterval(refreshIfVisible, 5_000);
     document.addEventListener("visibilitychange", refreshIfVisible);
@@ -40,7 +44,7 @@ export function PassengerManifest({ journeyId, stopId, stopStatus, passengers }:
       window.clearInterval(interval);
       document.removeEventListener("visibilitychange", refreshIfVisible);
     };
-  }, [router]);
+  }, [busyId]);
 
   async function act(ticketId: string, action: "board" | "disembark" | "no-show") {
     setBusyId(ticketId);
