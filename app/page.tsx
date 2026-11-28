@@ -39,7 +39,13 @@ export default async function HomePage() {
           {session?.user ? (
             <>
               <WalletBadge initialBalance={wallet?.balance.toString() ?? null} /> 
-              <span className="user-chip">{passengerProfile?.username || session.user.name || "Passenger"}</span>
+              <Link className="profile-user-chip" href="/profile">
+                {passengerProfile?.avatar?.imageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={passengerProfile.avatar.imageUrl} alt="" />
+                ) : null}
+                <span>{passengerProfile?.username || session.user.name || "Passenger"}</span>
+              </Link>
               <form action={async () => { "use server"; await signOut({ redirectTo: "/" }); }}>
                 <button className="button button-quiet" type="submit">Sign out</button>
               </form>
