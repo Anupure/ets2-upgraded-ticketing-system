@@ -15,7 +15,7 @@ async function main() {
       update: { isActive: true, sortOrder: index + 1 },
       create: {
         name,
-        imageUrl: `/avatars/passenger-${String(index + 1).padStart(2, "0")}.svg`,
+        imageUrl: `/avatars/passenger-${String(index + 1).padStart(2, "0")}.webp`,
         isActive: true,
         sortOrder: index + 1,
       },
