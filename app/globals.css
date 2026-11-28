@@ -218,22 +218,15 @@ button{font:inherit}
 .current-next-grid small,.control-route-stop small{font:9px 'DM Mono',monospace;color:var(--accent);letter-spacing:.8px}
 .current-next-grid strong{font-size:15px;line-height:1.4}
 .current-next-grid span{font-size:10px;color:var(--muted)}
-.control-route-list{list-style:none;margin:0;padding:0}
-.control-route-stop{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #253348}
-.control-route-stop>div{display:grid;gap:4px;min-width:0}
-.control-route-stop>div strong{font-size:12px}
-.control-route-marker{width:9px;height:9px;border:2px solid #61738a;border-radius:50%;background:#111a26}
-.control-route-stop.status-departed .control-route-marker,.control-route-stop.status-arrived .control-route-marker,.control-route-stop.status-boarding_open .control-route-marker{border-color:var(--accent);background:var(--accent)}
-.control-route-state{font:8px 'DM Mono',monospace;color:var(--muted);text-align:right}
-.control-route-stop>a{font-size:10px;color:var(--accent);white-space:nowrap}
-.control-side-column{display:grid;gap:14px}
-.pending-warning{display:grid;gap:6px;margin:12px 0;padding:13px;border:1px solid #8b6733;border-radius:9px;background:#211b12;color:#f0c779}
-.pending-warning strong{font-size:13px}
-.pending-warning span{font-size:11px;line-height:1.5;color:#d7bd8e}
-.operations-clear{margin:12px 0 18px;color:#b8d88a;font-size:12px;line-height:1.6}
-.journey-action-panel .journey-controls{margin:0}
-.journey-action-panel .journey-controls>h2{display:none}
-.journey-action-panel .journey-controls>.muted{font-size:11px}
-@media(max-width:850px){.control-room-grid{grid-template-columns:1fr}.control-side-column{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.control-room-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.control-side-column{grid-template-columns:1fr}.control-panel{padding:16px}.control-route-stop{grid-template-columns:12px minmax(0,1fr) auto}.control-route-stop>a{grid-column:2 / 4;justify-self:start}.control-route-state{font-size:7px}}
-@media(max-width:480px){.control-room-heading{flex-direction:column}.current-next-grid{grid-template-columns:1fr}.control-room-stats{gap:8px}.control-stat{padding:13px}.control-stat>strong{font-size:25px}}
+
+/* Final responsive and spacing fixes from operator review. */
+.journey-card{width:100%;min-width:0;grid-template-columns:minmax(0,1fr) 250px}
+.journey-card-main,.journey-aside{min-width:0}
+.stop-list{max-width:100%;min-width:0;overscroll-behavior-x:contain}
+.journey-action-panel .journey-controls>.muted{margin-top:22px;line-height:1.7}
+@media(max-width:760px){
+  .journey-card{grid-template-columns:minmax(0,1fr)}
+  .journey-card-main,.journey-aside{width:100%;min-width:0}
+  .journey-aside{overflow-wrap:anywhere}
+  .journey-aside .button{width:100%;max-width:100%}
+}
