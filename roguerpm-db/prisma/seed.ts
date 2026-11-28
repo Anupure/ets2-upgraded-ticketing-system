@@ -10,12 +10,13 @@ async function main() {
   ];
 
   for (const [index, name] of avatarNames.entries()) {
+    const imageUrl = `/avatars/passenger-${String(index + 1).padStart(2, "0")}.webp`;
     await prisma.avatar.upsert({
       where: { name },
-      update: { isActive: true, sortOrder: index + 1 },
+      update: { imageUrl, isActive: true, sortOrder: index + 1 },
       create: {
         name,
-        imageUrl: `/avatars/passenger-${String(index + 1).padStart(2, "0")}.webp`,
+        imageUrl,
         isActive: true,
         sortOrder: index + 1,
       },
