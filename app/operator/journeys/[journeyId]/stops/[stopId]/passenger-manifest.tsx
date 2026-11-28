@@ -15,6 +15,7 @@ type Passenger = {
   origin: string;
   destination: string;
   stopAction: string;
+  checkedInAt: string | null;
 };
 
 type Props = {
@@ -63,7 +64,7 @@ export function PassengerManifest({ journeyId, stopId, stopStatus, passengers }:
             const canBoard = stopStatus === "BOARDING_OPEN" && passenger.stopAction === "BOARD" && passenger.ticketStatus === "CHECKED_IN";
             const canDisembark = (stopStatus === "ARRIVED" || stopStatus === "BOARDING_OPEN") && passenger.stopAction === "ALIGHT" && passenger.ticketStatus === "BOARDED";
             const canNoShow = passenger.stopAction === "BOARD" &&
-              ((stopStatus === "BOARDING_OPEN" && passenger.ticketStatus === "CONFIRMED") ||
+              ((stopStatus === "BOARDING_OPEN" && passenger.ticketStatus === "CONFIRMED" && passenger.checkedInAt === null) ||
                (stopStatus === "DEPARTED" && ["CONFIRMED", "CHECKED_IN"].includes(passenger.ticketStatus)));
             const terminal = ["COMPLETED", "NO_SHOW", "LEFT_BEHIND"].includes(passenger.ticketStatus);
             return (
@@ -83,7 +84,7 @@ export function PassengerManifest({ journeyId, stopId, stopStatus, passengers }:
                 <div className="manifest-actions">
                   {canBoard ? <button className="button button-primary" disabled={busyId !== null} onClick={() => act(passenger.ticketId, "board")}>{busyId === passenger.ticketId ? "Working…" : "Confirm boarded"}</button> : null}
                   {canDisembark ? <button className="button button-primary" disabled={busyId !== null} onClick={() => act(passenger.ticketId, "disembark")}>{busyId === passenger.ticketId ? "Working…" : "Confirm disembarked"}</button> : null}
-                  {canNoShow ? <button className="button button-secondary" disabled={busyId !== null} onClick={() => act(passenger.ticketId, "no-show")}>{busyId === passenger.ticketId ? "Working…" : "Mark no-show"}</button> : null}
+                  {canNoShow ? <button className="button button-no-show" disabled={busyId !== null} onClick={() => act(passenger.ticketId, "no-show")}>{busyId === passenger.ticketId ? "Working…" : "Mark no-show · not checked in"}</button> : null}
                   {terminal ? <small className="manifest-terminal">Finalized</small> : null}
                   {!canBoard && !canDisembark && !canNoShow && !terminal ? <small className="muted">No action at this stop</small> : null}
                 </div>
