@@ -49,7 +49,7 @@
 
 ## Implementation sequence
 
-- [x] Add all 12 seeded avatar SVG assets under `public/avatars/` using the exact paths already referenced by the seed. The artwork is illustrative and coach/travel themed; no seed or database changes are required.
+- [x] Add all 12 coach/travel-themed WebP avatar assets under `public/avatars/` and update the seed to use them. The upsert updates `imageUrl` as well, so rerunning the seed refreshes existing avatar records.
 - [ ] Add the nullable completion timestamp migration (no destructive changes).
 - [ ] Implement a profile service with normalization, validation and transaction-safe uniqueness handling.
 - [ ] Add authenticated GET/PATCH profile API behavior with strict field allowlisting.
