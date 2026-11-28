@@ -1,6 +1,7 @@
 import { Prisma, UserStatus } from "@prisma/client";
 import type { Db } from "./booking-service.js";
 import { BookingError } from "./errors.js";
+import { withSerializableRetry } from "./transaction.js";
 
 export const USERNAME_PATTERN = /^[a-z0-9](?:[a-z0-9_]{1,22}[a-z0-9])$/;
 
@@ -28,7 +29,7 @@ export async function completePassengerProfile(
   }
 
   try {
-    return await db.$transaction(async (tx) => {
+    return await withSerializableRetry(db, async (tx) => {
       const user = await tx.user.findUnique({
         where: { id: userId },
         select: { id: true, status: true },
