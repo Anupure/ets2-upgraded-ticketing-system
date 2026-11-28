@@ -2,7 +2,7 @@
 
 > Audited against `master` at `56e7e328f10b427cc29394cce6cada0829a8e09a`.
 > Branch: `feat/passenger-profile-completion`
-> Status: Audit complete; implementation not yet started.
+> Status: Audit complete; avatar artwork added on the implementation branch.
 
 ## Findings
 
@@ -49,7 +49,7 @@
 
 ## Implementation sequence
 
-- [ ] Verify that every seeded avatar SVG exists and is safe to serve.
+- [x] Add all 12 seeded avatar SVG assets under `public/avatars/` using the exact paths already referenced by the seed. The artwork is illustrative and coach/travel themed; no seed or database changes are required.
 - [ ] Add the nullable completion timestamp migration (no destructive changes).
 - [ ] Implement a profile service with normalization, validation and transaction-safe uniqueness handling.
 - [ ] Add authenticated GET/PATCH profile API behavior with strict field allowlisting.
