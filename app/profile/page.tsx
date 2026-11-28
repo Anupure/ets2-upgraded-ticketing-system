@@ -16,11 +16,11 @@ export default async function ProfilePage() {
       status: true,
       username: true,
       displayName: true,
+      avatarId: true,
       profileCompletedAt: true,
     },
   });
   if (!user || user.status !== "ACTIVE") redirect("/sign-in");
-  if (user.profileCompletedAt) redirect("/");
 
   const avatars = await prisma.avatar.findMany({
     where: { isActive: true },
@@ -32,11 +32,11 @@ export default async function ProfilePage() {
     <main className="auth-shell profile-shell">
       <Link className="brand" href="/">ROGUE<span>RPM</span></Link>
       <section className="profile-card">
-        <p className="eyebrow">PASSENGER SETUP · ONE-TIME STEP</p>
-        <h1>Make it yours.</h1>
+        <p className="eyebrow">PASSENGER PROFILE</p>
+        <h1>{user.profileCompletedAt ? "Your profile." : "Make it yours."}</h1>
         <p className="muted">Welcome, {user.displayName}. Choose the username and avatar other passengers will see.</p>
         {avatars.length ? (
-          <ProfileSetupForm initialUsername={user.username.slice(0, 24).replace(/_+$/, "").toLowerCase()} avatars={avatars} />
+          <ProfileSetupForm initialUsername={user.username.slice(0, 24).replace(/_+$/, "").toLowerCase()} initialAvatarId={user.avatarId} avatars={avatars} />
         ) : (
           <p className="profile-error" role="alert">Passenger avatars are not available yet. Please try again later.</p>
         )}
