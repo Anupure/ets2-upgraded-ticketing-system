@@ -111,7 +111,7 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
           </div>
           <div className="bus-seat-rows">
             {seatRows.map(([rowNumber, rowSeats], rowIndex) => {
-              const rightRowSeats = rowIndex > 0 ? seatRows[rowIndex - 1][1] : [];
+              const rightRowSeats = rowIndex > 0 ? (seatRows[rowIndex - 1]?.[1] ?? []) : [];
               return (
               <div className="bus-row-group" key={rowNumber}>
               <div className="bus-seat-row" aria-label={`Row ${rowNumber}`}>
