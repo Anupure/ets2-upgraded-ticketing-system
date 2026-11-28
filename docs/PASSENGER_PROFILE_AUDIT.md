@@ -16,16 +16,21 @@
 - Auth.js provisions a user and wallet on first successful Google sign-in.
 - Existing ticket, passenger journey, wallet and other records reference the immutable user UUID.
 
-### Missing from the application
+### Implemented on this branch
 
-- There is no profile setup route or profile-editing route.
-- There is no API endpoint to read or update the current user's profile.
-- There is no first-login completion gate or persisted completion marker.
-- There is no server-side username format/normalization policy or case-insensitive uniqueness check.
-- No application code reads or writes `avatarId`.
-- The home page currently displays the Google session name, not the platform username/avatar.
-- Auth.js session/JWT currently expose only user ID and role; profile identity is not included.
-- There are no profile-specific tests.
+- Added `profileCompletedAt` and an additive migration with a PostgreSQL functional unique index on `LOWER(username)`.
+- Added a profile service with lowercase normalization, 3–24 character validation, active-avatar validation, serializable retries and unique-conflict handling.
+- Added authenticated `GET /api/me/profile` and `PATCH /api/me/profile` endpoints with strict request allowlisting and safe response fields.
+- Added the responsive `/profile` setup/edit page and curated 12-avatar picker.
+- Added server-side profile completion checks to application pages and protected booking, ticket, operator and wallet API actions.
+- The home navigation now displays the platform username and selected avatar and links to profile editing.
+- Added profile service and API tests for normalization, invalid values, duplicate usernames, inactive avatars, authentication, privacy, overposting and completion gating.
+
+### Remaining validation gaps
+
+- Add PostgreSQL integration coverage for concurrent case-insensitive username claims and existing-account migration behavior.
+- Add Playwright coverage for first-login profile completion and subsequent profile editing.
+- Run the full guarded TEST database migration, typecheck, unit/integration tests, build and Playwright workflow on the latest branch commit.
 
 ### Existing behavior and risk
 
@@ -44,7 +49,7 @@
 5. Let the user select only an active seeded avatar. Validate the selected avatar ID server-side.
 6. Expose only the current user's safe profile fields and the active avatar catalogue to the setup UI. Never return email, internal ID, Google account details, wallet details or private fields from a public-facing profile API.
 7. Gate authenticated application entry points on `profileCompletedAt`, while allowing the profile setup route and Auth.js endpoints. Enforce the gate on the server, not only in client navigation.
-8. Add the username and avatar to the Auth.js session only as presentation data; continue using the UUID for all authorization and database relations.
+8. Use username and avatar only as presentation data; continue using the UUID for all authorization and database relations.
 9. Add tests for successful completion, invalid username, case-insensitive duplicates, inactive/missing avatar, unauthenticated access, attempted field overposting, existing account migration behavior and concurrent username claims.
 
 ## Implementation sequence
@@ -56,8 +61,8 @@
 - [x] Add the responsive profile setup/edit page and curated avatar picker.
 - [x] Add server-side completion gating for application pages and protected API actions, plus a profile entry point for editing.
 - [x] Update the home-page identity chip to show the platform username and selected avatar.
-- [ ] Add unit/integration and browser tests.
-- [ ] Run the repository's guarded TEST database migration workflow, typecheck, tests, build and Playwright checks before merge.
+- [x] Add profile service and API unit tests. PostgreSQL concurrency/existing-account integration coverage and profile-flow Playwright coverage remain outstanding.
+- [ ] Run the repository's guarded TEST database migration workflow, typecheck, tests, build and Playwright checks on the latest commit before merge.
 
 ## Scope boundaries
 
