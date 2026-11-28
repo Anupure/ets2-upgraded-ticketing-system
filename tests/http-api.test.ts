@@ -95,6 +95,7 @@ describe("HTTP API boundary", () => {
           id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
           role: "OPERATOR",
           status: "ACTIVE",
+          profileCompletedAt: new Date("2026-11-29T00:00:00.000Z"),
         }),
       },
       journey: {
