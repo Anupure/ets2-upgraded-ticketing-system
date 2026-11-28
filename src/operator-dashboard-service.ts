@@ -8,24 +8,6 @@ type Db = PrismaClient;
 
 export type SeatReservationForAvailability = { seatId: string; fromSequence: number; toSequence: number };
 
-export function calculatePendingStopActions(
-  tickets: Array<{ status: TicketStatus; originSequence: number; destinationSequence: number }>,
-  currentStopSequence: number | null,
-) {
-  if (currentStopSequence === null) return { pendingBoardings: 0, pendingDisembarkations: 0 };
-  return tickets.reduce((counts, ticket) => {
-    if (ticket.originSequence === currentStopSequence &&
-        (ticket.status === TicketStatus.CONFIRMED || ticket.status === TicketStatus.CHECKED_IN)) {
-      counts.pendingBoardings += 1;
-    }
-    if (ticket.destinationSequence === currentStopSequence && ticket.status === TicketStatus.BOARDED) {
-      counts.pendingDisembarkations += 1;
-    }
-    return counts;
-  }, { pendingBoardings: 0, pendingDisembarkations: 0 });
-}
-
-
 /** Returns the minimum free-seat count across the route before departure,
  * or the free-seat count on the current leg once the journey has started.
  * Reservations are segment-based, so the same seat can be reused on adjacent legs.
@@ -103,12 +85,6 @@ export async function getOperatorDashboard(db: Db, operatorId: string, journeyId
     },
   });
 
-  const pendingStopActions = calculatePendingStopActions(tickets.map((ticket) => ({
-    status: ticket.status,
-    originSequence: ticket.originStop.sequence,
-    destinationSequence: ticket.destinationStop.sequence,
-  })), journey.currentStopSequence);
-
   const counts = Object.fromEntries(
     Object.values(TicketStatus).map((status) => [status, 0]),
   ) as Record<TicketStatus, number>;
@@ -153,7 +129,6 @@ export async function getOperatorDashboard(db: Db, operatorId: string, journeyId
     passengerCounts: {
       totalTickets: tickets.length,
       byStatus: counts,
-      ...pendingStopActions,
       currentLegReservedSeats: new Set(currentLegReservations.map((reservation) => reservation.seatId)).size,
       currentLegOccupiedSeats: new Set(currentLegReservations.filter((reservation) => reservation.status === SeatReservationStatus.OCCUPIED).map((reservation) => reservation.seatId)).size,
       availableSeats: seatAvailability.availableSeats,

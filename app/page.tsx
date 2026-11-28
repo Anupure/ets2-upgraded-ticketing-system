@@ -93,16 +93,15 @@ export default async function HomePage() {
               <p className="eyebrow">JOURNEY #{journey.journeyNumber.toString()}</p>
               <h3>{journey.name}</h3>
               <p className="muted">{journey.description || "A community drive on the open road."}</p>
-              <div className="stop-list" aria-label="Journey stops">
-                <div className="stop-track">
-                  {journey.stops.map((stop) => (
-                    <div className="stop-item" key={stop.id}>
-                      <span className={stop.sequence === journey.currentStopSequence ? "stop-dot stop-current" : "stop-dot"} aria-hidden="true" />
-                      <span className="stop-name">{stop.name}</span>
-                      <small>{stop.status.replaceAll("_", " ")}</small>
-                    </div>
-                  ))}
-                </div>
+              <div className="stop-list">
+                {journey.stops.map((stop, index) => (
+                  <div className="stop-item" key={stop.id}>
+                    <span className={stop.sequence === journey.currentStopSequence ? "stop-dot stop-current" : "stop-dot"} />
+                    <span>{stop.name}</span>
+                    <small>{stop.status.replaceAll("_", " ")}</small>
+                    {index < journey.stops.length - 1 ? <span className="stop-line" /> : null}
+                  </div>
+                ))}
               </div>
             </div>
             <aside className="journey-aside">

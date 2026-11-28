@@ -83,13 +83,7 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
     }
   }
 
-  // The first and last journey stops are fixed route boundaries.
-  const firstStop = stops[0];
-  const lastStop = stops[stops.length - 1];
-  const originOptions = stops.filter(stop => stop.id !== lastStop?.id);
-  const destinationOptions = stops.filter(stop =>
-    stop.id !== firstStop?.id && (!origin || stop.sequence > origin.sequence),
-  );
+  const destinationOptions = stops.filter(stop => !origin || stop.sequence > origin.sequence);
   const seatRows = Array.from(
     seats.reduce((rows, seat) => {
       const row = rows.get(seat.row) ?? [];
@@ -101,7 +95,7 @@ export function BookingPanel({ journeyId, stops, initialSeats, signedIn, canBook
   return (
     <section className="booking-panel">
       <div className="booking-controls">
-        <label>Board at<select disabled={bookingConfirmed} value={originId} onChange={event => changeRoute("origin", event.target.value)}>{originOptions.map(stop => <option key={stop.id} value={stop.id}>{stop.name}</option>)}</select></label>
+        <label>Board at<select disabled={bookingConfirmed} value={originId} onChange={event => changeRoute("origin", event.target.value)}>{stops.map(stop => <option key={stop.id} value={stop.id}>{stop.name}</option>)}</select></label>
         <label>Get off at<select disabled={bookingConfirmed} value={destinationId} onChange={event => changeRoute("destination", event.target.value)}>{destinationOptions.map(stop => <option key={stop.id} value={stop.id}>{stop.name}</option>)}</select></label>
       </div>
       <div className="seat-legend"><span><i className="legend-seat available" /> Available</span><span><i className="legend-seat booked" /> Reserved</span><span><i className="legend-seat occupied" /> Onboard</span></div>
