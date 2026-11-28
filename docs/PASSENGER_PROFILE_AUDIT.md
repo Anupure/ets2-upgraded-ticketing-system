@@ -2,7 +2,7 @@
 
 > Audited against `master` at `56e7e328f10b427cc29394cce6cada0829a8e09a`.
 > Branch: `feat/passenger-profile-completion`
-> Status: Avatar artwork is committed on the implementation branch; profile flow implementation remains outstanding.
+> Status: Avatar artwork, profile persistence/API, setup and edit UI, and server-side completion gates are implemented on this branch. Validation and browser testing remain outstanding.
 
 ## Findings
 
@@ -50,12 +50,12 @@
 ## Implementation sequence
 
 - [x] Add all 12 coach/travel-themed WebP avatar assets under `public/avatars/` and update the seed to use them. The upsert updates `imageUrl` as well, so rerunning the seed refreshes existing avatar records.
-- [ ] Add the nullable completion timestamp migration (no destructive changes).
-- [ ] Implement a profile service with normalization, validation and transaction-safe uniqueness handling.
-- [ ] Add authenticated GET/PATCH profile API behavior with strict field allowlisting.
-- [ ] Add the responsive profile setup page and curated avatar picker.
-- [ ] Add server-side completion gating and a profile entry point for completed users.
-- [ ] Add session presentation fields and update the home-page identity chip.
+- [x] Add the nullable completion timestamp migration (no destructive changes).
+- [x] Implement a profile service with normalization, validation and transaction-safe uniqueness handling.
+- [x] Add authenticated GET/PATCH profile API behavior with strict field allowlisting.
+- [x] Add the responsive profile setup/edit page and curated avatar picker.
+- [x] Add server-side completion gating for application pages and protected API actions, plus a profile entry point for editing.
+- [x] Update the home-page identity chip to show the platform username and selected avatar.
 - [ ] Add unit/integration and browser tests.
 - [ ] Run the repository's guarded TEST database migration workflow, typecheck, tests, build and Playwright checks before merge.
 
