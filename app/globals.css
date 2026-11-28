@@ -338,3 +338,17 @@ button{font:inherit}
   .journey-aside{overflow-wrap:anywhere}
   .journey-aside .button{width:100%;max-width:100%}
 }
+
+/* Clean horizontal journey timeline: connector belongs to the track, not each card. */
+.stop-list{display:block;width:100%;max-width:100%;min-width:0;margin-top:30px;padding:0 0 12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-color:var(--accent) #1b2a18;scrollbar-width:thin}
+.stop-list::-webkit-scrollbar{height:9px}
+.stop-list::-webkit-scrollbar-track{border-radius:99px;background:#1b2a18}
+.stop-list::-webkit-scrollbar-thumb{border:1px solid #789d36;border-radius:99px;background:var(--accent)}
+.stop-list::-webkit-scrollbar-thumb:hover{background:#d4ff82}
+.stop-track{position:relative;display:flex;align-items:stretch;gap:14px;width:max-content;min-width:100%;padding:28px 2px 4px}
+.stop-track::before{content:"";position:absolute;top:5px;left:107px;right:107px;height:2px;border-radius:99px;background:var(--accent);opacity:.9}
+.stop-track .stop-item{position:relative;display:flex;flex:0 0 210px;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;width:210px;min-width:0;min-height:136px;margin:0;padding:16px 14px 13px;border:1px solid #789d36;border-radius:11px;background:linear-gradient(145deg,#172414,#101a16);color:var(--text);text-align:center;white-space:normal;overflow-wrap:anywhere}
+.stop-track .stop-item>.stop-dot{position:absolute;top:-28px;left:50%;width:10px;height:10px;flex:0 0 10px;transform:translateX(-50%);border:2px solid var(--accent);border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #b7f34a22;z-index:2}
+.stop-track .stop-item>.stop-name{display:flex;flex:1 1 auto;align-items:center;justify-content:center;width:100%;min-width:0;padding:0;background:transparent;color:#eff6e5;font-size:12px;font-weight:600;line-height:1.5;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.stop-track .stop-item>small{display:block;flex:0 0 auto;width:100%;margin:0;color:var(--accent);font:9px 'DM Mono',monospace;letter-spacing:.6px;line-height:1.4;text-align:center;text-transform:uppercase}
+@media(max-width:760px){.stop-list{margin-top:28px}.stop-track{gap:12px}.stop-track .stop-item{flex-basis:190px;width:190px;min-height:132px}.stop-track::before{left:97px;right:97px}}
