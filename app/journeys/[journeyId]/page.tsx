@@ -6,6 +6,7 @@ import { prisma } from "@/src/prisma";
 import { BookingPanel } from "./booking-panel";
 import { PassengerJourneyLive } from "./passenger-journey-live";
 import { WalletBadge } from "@/app/wallet-badge";
+import { redirectIfProfileIncomplete } from "@/src/profile-gate";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export default async function JourneyPage({ params }: { params: Promise<{ journe
     }),
   ]);
   if (!journey) notFound();
+  await redirectIfProfileIncomplete(session?.user?.id);
   const [initialSeats, passengerTickets, wallet] = await Promise.all([
     getSeatMap(prisma, journey.id, journey.stops[0]?.sequence, journey.stops[1]?.sequence),
     session?.user?.id ? prisma.ticket.findMany({
